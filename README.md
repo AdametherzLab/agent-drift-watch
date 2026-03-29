@@ -107,6 +107,17 @@ agent-drift-watch report --format markdown --limit 10
 
 A probe is flagged as drifted when the score falls below the configured `similarityThreshold` (default 0.9).
 
+## Scope
+
+`agent-drift-watch` is designed for regressions you can surface by replaying the same probes over time against a model or provider endpoint.
+
+It is a strong fit for:
+- model upgrades or silent provider-side behavior changes
+- prompt-template regressions in CI/CD
+- golden-response monitoring for high-value prompts
+
+It does **not** directly observe session-boundary context compression inside a long-running agent. If an agent changes behavior because earlier context was summarized, dropped, or compacted mid-run, you need pre/post-boundary instrumentation from the live session rather than fixed-probe replay.
+
 ## Configuration Reference
 
 | Field | Type | Required | Description |
